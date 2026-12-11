@@ -1,0 +1,21 @@
+{
+  "name": "sorgera",
+  "owner": {
+    "name": "Sorgera",
+    "email": "info@sorgera.com"
+  },
+  "metadata": {
+    "description": "Sorgera e-invoicing plugins for Claude Code.",
+    "version": "1.1.1"
+  },
+  "plugins": [
+    {
+      "name": "sorgera-einvoicing",
+      "source": "./plugins/sorgera-einvoicing",
+      "description": "Validate Peppol, PINT, ZUGFeRD, XRechnung, Factur-X and KSeF invoices and look up Peppol participants through the Sorgera remote MCP server.",
+      "version": "1.1.1",
+      "category": "productivity",
+      "keywords": ["e-invoicing", "peppol", "zugferd", "xrechnung", "factur-x", "ksef", "mcp"]
+    }
+  ]
+}

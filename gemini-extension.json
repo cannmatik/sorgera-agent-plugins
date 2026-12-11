@@ -1,0 +1,23 @@
+{
+  "name": "sorgera-einvoicing",
+  "version": "1.1.1",
+  "description": "Check e-invoices for Peppol BIS 3.0/3.1, PINT, ZUGFeRD 2.5, XRechnung 3.0, Factur-X 1.09 and KSeF FA(3) errors and look up Peppol participants from Gemini CLI.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "sorgera": {
+      "httpUrl": "https://services.sorgera.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SORGERA_API_TOKEN}"
+      },
+      "timeout": 60000
+    }
+  },
+  "settings": [
+    {
+      "name": "Sorgera API token",
+      "description": "Optional. Needed for validation tools and credit balance. Create one at https://services.sorgera.com/dashboard. Peppol lookup, credit rates and compliance changelog work without a token.",
+      "envVar": "SORGERA_API_TOKEN",
+      "sensitive": true
+    }
+  ]
+}

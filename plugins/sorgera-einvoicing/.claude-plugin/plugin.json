@@ -1,7 +1,7 @@
 {
   "name": "sorgera-einvoicing",
-  "version": "1.1.1",
-  "description": "Validate Peppol, PINT, ZUGFeRD, XRechnung, Factur-X and KSeF invoices and look up Peppol participants through the Sorgera remote MCP server.",
+  "version": "1.2.0",
+  "description": "Validate Peppol BIS 3.0/3.1, 7 PINT packs, ZUGFeRD 2.5, XRechnung 3.0, Factur-X 1.09 & KSeF FA(3) invoices, render 13-language PDF/A-3B, and look up Peppol participants via Sorgera MCP v1.2.0.",
   "author": {
     "name": "Sorgera",
     "email": "info@sorgera.com",
@@ -10,5 +10,5 @@
   "homepage": "https://services.sorgera.com/docs/agents",
   "repository": "https://github.com/cannmatik/sorgera-agent-plugins",
   "license": "MIT",
-  "keywords": ["e-invoicing", "peppol", "zugferd", "xrechnung", "factur-x", "ksef", "mcp"]
+  "keywords": ["e-invoicing", "peppol", "pint", "zugferd", "xrechnung", "factur-x", "ksef", "pdf-a3b", "mcp"]
 }

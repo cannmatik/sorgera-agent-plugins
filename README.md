@@ -1,8 +1,8 @@
-# Sorgera E-Invoicing Plugins
+# Sorgera E-Invoicing Agent Plugins (`v1.2.0`)
 
-Connect Gemini CLI and Claude Code to the [Sorgera](https://services.sorgera.com) remote MCP server. Validate Peppol BIS 3.0/3.1, 7 PINT rule packs, ZUGFeRD 2.5, XRechnung 3.0, Factur-X 1.09 and KSeF FA(3) invoices, convert CII to UBL, and look up Peppol participants from your coding agent.
+Connect **Gemini CLI** and **Claude Code** to the [Sorgera Services](https://services.sorgera.com) Remote Streamable HTTP MCP server (`v1.2.0`, **12 annotated tools**). Validate **Peppol BIS 3.0/3.1**, **7 global PINT rule-packs** (`ae`, `aunz`, `sg`, `jp`, `my`, `om`, `eu`), **Germany ZUGFeRD 2.5 / XRechnung 3.0**, **France Factur-X 1.09.2 / FNFE CTC V1.4.0.04 / Flux 10 / CDAR**, and **Poland KSeF FA(3)** invoices, render **100%-field-complete PDF & Hybrid PDF/A-3B** across **13 languages** (including bilingual Arabic-English RTL `ar-en`), convert CII to UBL, and look up Peppol participants from your coding agent.
 
-This repository holds only plugin manifests and agent instructions. All tools run on `https://services.sorgera.com/api/mcp`.
+This repository holds plugin manifests and agent instructions. All tools run on `https://services.sorgera.com/api/mcp` (backed by Sorgera **REST API `v3.1.2`**).
 
 ## Gemini CLI
 
@@ -10,7 +10,7 @@ This repository holds only plugin manifests and agent instructions. All tools ru
 gemini extensions install https://github.com/cannmatik/sorgera-agent-plugins
 ```
 
-Gemini CLI asks for an optional `SORGERA_API_TOKEN` during install.
+Gemini CLI prompts for an optional `SORGERA_API_TOKEN` during install.
 
 ## Claude Code
 
@@ -19,30 +19,62 @@ Gemini CLI asks for an optional `SORGERA_API_TOKEN` during install.
 /plugin install sorgera-einvoicing@sorgera
 ```
 
-Set the token in your shell before starting Claude Code:
+Set your token before launching Claude Code:
 
 ```bash
 export SORGERA_API_TOKEN="<your-token>"
 ```
 
-## Other MCP clients
+## Other MCP Clients
 
-Add a Streamable HTTP server with URL `https://services.sorgera.com/api/mcp` and, for paid tools, the header `Authorization: Bearer <token>`.
+Add a Streamable HTTP MCP server with URL `https://services.sorgera.com/api/mcp` and header `Authorization: Bearer <token>`.
 
-## Tools
+## Save a PDF from an invoice
 
-| Tool | Token needed |
-|---|---|
-| `lookup_peppol_participant`, `get_credit_rates`, `get_compliance_changelog` | No (free) |
-| `validate_peppol`, `validate_pint`, `validate_germany`, `validate_france`, `validate_france_ereporting`, `validate_ksef`, `convert_cii_to_ubl`, `get_credit_balance` | Yes |
+Call `render_invoice_pdf` with the source `xml`, the requested `lang` (for example `ar-en` or `en`) and optionally a Studio `templateId` such as `sorgera-classic`. Use only invoices the user has authorized for cloud processing. Each successful call costs 3 credits.
 
-All tools are read-only. Broken or wrong-format files are rejected before any credit is used. Get a token at https://services.sorgera.com/dashboard and see prices at https://services.sorgera.com/pricing.
+Decode `result.structuredContent.pdfBase64` locally and verify the decoded bytes begin with `%PDF-`. Save to a new PDF file in the user's workspace and return the file or its path. Avoid pasting the Base64 payload or exposing the token. If the client cannot save files, use the [Node.js example](https://services.sorgera.com/docs/agents#render-invoice-pdf). Avoid repeating a charged call just to save the same file.
+
+## 12 Annotated MCP Tools (`v1.2.0`)
+
+| Tool | Auth Needed | Unified Credits | Description |
+|---|---|---|---|
+| `lookup_peppol_participant` | No | `0` | Search 9M+ Peppol Participant Directory by name, scheme, or ID |
+| `get_credit_rates` | No | `0` | Fetch live database-backed Unified Credit rates per operation |
+| `get_compliance_changelog` | No | `0` | Fetch active standard versions, verification metadata & release notes |
+| `get_credit_balance` | Yes | `0` | Inspect Unified Credit Pool balance and active subscription |
+| `validate_peppol` | Yes | `1` | Validate Peppol BIS 3.0 (`v3.0.22`) or BIS 3.1 (`v3.1.0`) UBL 2.1 XML |
+| `validate_pint` | Yes | `1` | Validate Global PINT XML across `ae`, `aunz`, `sg`, `jp`, `my`, `om`, `eu` |
+| `validate_germany` | Yes | `1` | Validate Germany ZUGFeRD 2.5 / XRechnung 3.0 (CII, UBL, or Hybrid PDF Base64) |
+| `validate_france` | Yes | `1` | Validate France Factur-X 1.09.2 / FNFE CTC V1.4.0.04 (CII, UBL, or PDF Base64) |
+| `validate_france_ereporting` | Yes | `1` | Validate French DGFiP Flux 10 E-Reporting & CDAR lifecycle XML |
+| `validate_ksef` | Yes | `1` | Validate Poland KSeF FA(3) XML against official MF XSD |
+| `convert_cii_to_ubl` | Yes | Live rate | Convert UN/CEFACT CII D22B XML to Peppol or XRechnung UBL 2.1 |
+| `render_invoice_pdf` | Yes | `3` | Render 100%-field-complete PDF or Hybrid PDF/A-3B across 11 standards & 13 languages (incl. `ar-en` RTL) with optional Studio `templateId` |
+
+All 12 tools carry read-only MCP annotations (`readOnlyHint: true`). Malformed or unparseable payloads are rejected before any credit is charged.
+
+## Platform Alignment & Canonical 4-Tier Pricing
+
+- **REST API:** `v3.1.2` (`https://services.sorgera.com/docs`)
+- **Agent-Native CLI (`@sorgera/cli`):** `v1.1.2` (`https://www.npmjs.com/package/@sorgera/cli`)
+- **On-Premise Enterprise Engine:** `v1.1.2` (`https://services.sorgera.com/on-premise`)
+- **Remote MCP Server:** `v1.2.0` (`https://services.sorgera.com/api/mcp`)
+- **Plans:**
+  - **Free (`€0`):** Browser XML validation (up to 10 files), Peppol lookup, interactive Sorgera Studio canvas preview, and 25 starter credits.
+  - **Office (`€19/mo` or `€29` 365-day pack):** Web & bulk ZIP watermark-free PDF/A-3B downloads + 2 Studio templates (API/CLI/MCP/`.sgtpl` locked).
+  - **Developer API (`€99/mo`, 1,200 Unified Credits):** Full REST API `v3.1.2`, OAuth2, `@sorgera/cli` `v1.1.2`, Remote MCP `v1.2.0`, and 10 Studio templates.
+  - **ERP API (`€249/mo`, 6,000 Unified Credits):** High-volume production API, CLI, OAuth2, Remote MCP, and 10 Studio templates.
+  - **Enterprise & White-Label OEM:** Air-gapped On-Premise engine (`v1.1.2`), signed `.sgtpl` portability, embedded White-Label Studio, and multi-tenant Integrator/ASP sub-accounts (24h XML proof + 30-day Production Pilot credited 100% toward annual license).
 
 ## Links
 
-- Documentation: https://services.sorgera.com/docs/agents
-- CLI: https://www.npmjs.com/package/@sorgera/cli
-- Contact: info@sorgera.com
+- **Agent & MCP Documentation:** https://services.sorgera.com/docs/agents
+- **Pricing & Unified Credits:** https://services.sorgera.com/pricing
+- **On-Premise Enterprise:** https://services.sorgera.com/on-premise
+- **White-Label OEM:** https://services.sorgera.com/white-label
+- **Integrator & SAP Ecosystem Partners:** https://services.sorgera.com/partners
+- **Contact:** info@sorgera.com
 
 ## License
 

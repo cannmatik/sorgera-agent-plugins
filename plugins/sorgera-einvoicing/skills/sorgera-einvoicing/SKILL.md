@@ -3,7 +3,7 @@ name: sorgera-einvoicing
 description: Use when the user works with electronic invoices (UBL 2.1, UN/CEFACT CII, ZUGFeRD 2.5 or Factur-X 1.09.2 Hybrid PDF/A-3B, XRechnung 3.0, KSeF FA(3), Peppol BIS 3.0/3.1, 7 PINT jurisdictions) and needs to validate XML, repair Schematron errors, render branded 13-language PDF/A-3B (render_invoice_pdf), convert CII to UBL, or look up Peppol participants.
 ---
 
-# Sorgera E-Invoicing (MCP v1.2.0 - 12 Annotated Tools)
+# Sorgera E-Invoicing (MCP v1.3.0 - 15 Annotated Tools)
 
 The `sorgera` Streamable HTTP MCP server (`https://services.sorgera.com/api/mcp`) ships with this plugin.
 
@@ -18,11 +18,16 @@ The `sorgera` Streamable HTTP MCP server (`https://services.sorgera.com/api/mcp`
 | France DGFiP Flux 10 E-Reporting / CDAR | `validate_france_ereporting` |
 | Poland KSeF FA(3) | `validate_ksef` |
 | Convert CII D22B to Peppol or XRechnung UBL 2.1 | `convert_cii_to_ubl` |
-| Render 100%-field-complete PDF or Hybrid PDF/A-3B (`lang`: 13 languages incl. `ar-en` RTL, optional `templateId`, 3 Unified Credits) | `render_invoice_pdf` |
+| Render PDF or Hybrid PDF/A-3B (`lang`: 13 languages incl. `ar-en` RTL, optional `templateId`, 3 Unified Credits) | `render_invoice_pdf` |
 | Inspect Unified Credit balance & active subscription | `get_credit_balance` |
 | Search 9M+ Peppol Participant Directory (0 credits) | `lookup_peppol_participant` |
 | Fetch live Unified Credit product rates (0 credits) | `get_credit_rates` |
 | Fetch live compliance standard versions & changelog (0 credits) | `get_compliance_changelog` |
+| List one-time packs | `list_credit_packages` |
+| Generate a checkout link after confirmation | `create_credit_topup` |
+| Exchange a paid claim token once | `claim_agent_credits` |
+
+Never display claim tokens or API keys. Confirm intent before creating a checkout or claiming credits.
 
 ## Cost and authentication
 
@@ -43,4 +48,4 @@ When a validator returns `isValid: false`, read the structured rule IDs and XPat
 
 ## Command-line & On-Premise parity
 
-For CI/CD or 100% air-gapped local execution (`On-Premise Engine v1.1.2`), `npx @sorgera/cli` (`v1.1.2`) against `REST API v3.1.2` or `http://127.0.0.1:8080` returns deterministic JSON with exit codes `0` (valid), `2` (rule errors), and `1` (auth or transport error).
+For CI/CD or 100% air-gapped local execution (`On-Premise Engine v1.1.6`), `npx @sorgera/cli` against `REST API v3.1.2` or `http://127.0.0.1:8080` returns deterministic JSON with exit codes `0` (valid), `2` (rule errors), and `1` (auth or transport error).

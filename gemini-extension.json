@@ -1,6 +1,6 @@
 {
   "name": "sorgera-einvoicing",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Validate Peppol BIS 3.0/3.1, 7 PINT packs, ZUGFeRD 2.5, XRechnung 3.0, Factur-X 1.09 & KSeF FA(3) invoices, render 13-language Hybrid PDF/A-3B, and look up Peppol participants.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

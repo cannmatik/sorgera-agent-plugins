@@ -57,6 +57,8 @@ Decode `result.structuredContent.pdfBase64` locally and verify the decoded bytes
 | `convert_cii_to_ubl` | Yes | Live rate | Convert UN/CEFACT CII D22B XML to Peppol or XRechnung UBL 2.1 |
 | `render_invoice_pdf` | Yes | `3` | Render PDF or Hybrid PDF/A-3B across 11 standards & 13 languages (incl. `ar-en` RTL) with optional Studio `templateId` |
 
+Check `list_credit_packages` before offering a purchase. Only use a SKU returned by that call. If the list is empty, send the user to [Pricing](https://services.sorgera.com/pricing) for Developer API or ERP API. Office credits are web-only. A checkout link requires the buyer to complete payment.
+
 `create_credit_topup` and `claim_agent_credits` change billing state. Ask before invoking them. Keep the claim token and returned API key private.
 
 ## Platform Alignment & Canonical 4-Tier Pricing

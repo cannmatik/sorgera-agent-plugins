@@ -26,6 +26,8 @@ Use these tools when the user works with electronic invoices: UBL 2.1, UN/CEFACT
 | Create a checkout link after confirmation | `create_credit_topup` | No automatic charge |
 | Exchange a paid claim token once | `claim_agent_credits` | Keep the returned key private |
 
+Check `list_credit_packages` before offering a purchase. Only use a SKU returned by that call. If the list is empty, send the user to [Pricing](https://services.sorgera.com/pricing) for Developer API or ERP API. Office credits are web-only. A checkout link requires the buyer to complete payment.
+
 Never display claim tokens or API keys. Confirm intent before creating a checkout or claiming credits.
 
 ## Cost and authentication
